@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مشروع عقاري تفاعلي</title>
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Tahoma, sans-serif; }
+    body { background:#f4f6f8; color:#333; line-height:1.6; }
+
+    /* Navbar */
+    .navbar { background:#1f2933; color:#fff; padding:15px 30px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+    .navbar h2 { font-size:1.5em; }
+    .navbar nav a { color:#fff; margin:5px 10px; text-decoration:none; cursor:pointer; transition:0.3s; }
+    .navbar nav a:hover { color:#3b82f6; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(31,41,51,0.7), rgba(31,41,51,0.7)),
+                  url("https://images.unsplash.com/photo-1568605114967-8130f3a36994");
+      background-size:cover; background-position:center;
+      color:#fff; text-align:center; padding:120px 20px;
+    }
+    .hero h1 { font-size:2.5em; margin-bottom:10px; }
+    .hero p { font-size:1.2em; }
+    .hero button { margin-top:20px; padding:12px 30px; border:none; background:#3b82f6; color:#fff; font-size:16px; border-radius:5px; cursor:pointer; transition:0.3s; }
+    .hero button:hover { background:#2563eb; }
+
+    /* Section */
+    .section { padding:60px 40px; text-align:center; max-width:1200px; margin:auto; }
+    h2 { font-size:2em; margin-bottom:25px; color:#1f2933; }
+
+    /* Projects */
+    .projects .cards { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+    .card { background:#fff; width:300px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.1); overflow:hidden; transition:0.3s; cursor:pointer;}
+    .card:hover { transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,0.2); }
+    .card img { width:100%; height:180px; object-fit:cover; }
+    .card h3 { margin:15px 0 5px; }
+    .card p { padding:0 15px 15px; font-size:0.95em; color:#555; }
+
+    /* Contact Form */
+    .contact form { max-width:500px; margin:auto; display:flex; flex-direction:column; }
+    .contact input, .contact textarea { margin-bottom:15px; padding:12px; border-radius:5px; border:1px solid #ccc; font-size:1em; }
+    .contact button { background:#3b82f6; color:#fff; padding:12px; border:none; border-radius:5px; cursor:pointer; transition:0.3s; }
+    .contact button:hover { background:#2563eb; }
+
+    /* Footer */
+    footer { background:#1f2933; color:#fff; text-align:center; padding:20px; margin-top:40px; }
+
+    /* About Page */
+    #about-page { display:none; max-width:900px; margin:auto; padding:60px 20px; text-align:center; }
+    .about-img { width:100%; max-width:500px; border-radius:10px; margin-bottom:25px; }
+    #about-page button { margin-top:20px; }
+
+    /* Project Detail Pages */
+    .project-detail { display:none; max-width:1000px; margin:auto; padding:40px 20px; text-align:center; }
+    .project-detail h2 { margin-bottom:20px; }
+    .gallery { display:flex; flex-wrap:wrap; gap:15px; justify-content:center; }
+    .gallery img { width:300px; height:200px; object-fit:cover; border-radius:8px; transition:0.3s; cursor:pointer; }
+    .gallery img:hover { transform:scale(1.05); }
+
+    .back-btn { margin-top:20px; background:#3b82f6; color:#fff; padding:10px 20px; border:none; border-radius:5px; cursor:pointer; transition:0.3s; }
+    .back-btn:hover { background:#2563eb; }
+
+    /* WhatsApp Button */
+    .whatsapp-float {
+      position:fixed; bottom:25px; left:25px; width:60px; height:60px;
+      background:#25d366; border-radius:50%; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 6px 15px rgba(0,0,0,0.3); z-index:999; transition:0.3s;
+    }
+    .whatsapp-float img { width:32px; height:32px; }
+    .whatsapp-float:hover { transform:scale(1.1); }
+    .whatsapp-float::after { content:"تواصل واتساب"; position:absolute; right:70px;
+      background:#25d366; color:white; padding:6px 10px; border-radius:20px; font-size:14px;
+      opacity:0; white-space:nowrap; transition:0.3s; }
+    .whatsapp-float:hover::after { opacity:1; }
+
+    @media(max-width:768px){
+      .navbar { flex-direction:column; text-align:center; }
+      .projects .cards { flex-direction:column; align-items:center; }
+      .hero h1 { font-size:2em; }
+      .hero p { font-size:1em; }
+      .gallery img { width:90%; height:auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <h2>مشروعي العقاري</h2>
+    <nav>
+      <a onclick="showHome()">الرئيسية</a>
+      <a onclick="showAbout()">من نحن</a>
+      <a href="#projects">المشاريع</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+  </header>
+
+  <!-- الصفحة الرئيسية -->
+  <div id="home-page">
+    <!-- Hero -->
+    <section class="hero">
+      <h1>نحو مستقبل عقاري أفضل</h1>
+      <p>حلول سكنية واستثمارية متكاملة</p>
+      <button onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'});">مشاهدة المشاريع</button>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section projects">
+      <h2>مشاريعنا</h2>
+      <div class="cards">
+        <div class="card" onclick="showProject('luxury-villas')">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" alt="فلل فاخرة">
+          <h3>فلل فاخرة</h3>
+          <p>فلل فخمة بتصاميم عصرية وحدائق خاصة.</p>
+        </div>
+
+        <div class="card" onclick="showProject('residential-complex')">
+          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914" alt="مجمع سكني">
+          <h3>مجمع سكني</h3>
+          <p>شقق حديثة مع مرافق متكاملة.</p>
+        </div>
+
+        <div class="card" onclick="showProject('commercial-offices')">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c" alt="مكاتب تجارية">
+          <h3>مكاتب تجارية</h3>
+          <p>مكاتب حديثة ومجهزة للشركات.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section contact">
+      <h2>تواصل معنا</h2>
+      <form>
+        <input type="text" placeholder="الاسم" required>
+        <input type="email" placeholder="البريد الإلكتروني" required>
+        <textarea placeholder="رسالتك"></textarea>
+        <button type="submit">إرسال</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- About Page -->
+  <div id="about-page">
+    <img src="https://images.unsplash.com/photo-1554469384-e58fac16e23a" class="about-img">
+    <h1>قصة كفاح في عالم العقار</h1>
+    <p>
+      بدأت الرحلة من الصفر، بطموح كبير وإصرار على النجاح.
+      واجه العديد من التحديات في سوق العقار، لكن بالإيمان والعمل المستمر، استطاع بناء خبرة قوية وتحقيق إنجازات نقلته إلى مرحلة متقدمة.
+      <br><br>
+      اليوم يمثل هذا المشروع خلاصة تجربة حقيقية ورؤية مستقبلية نحو تطوير عقاري احترافي ومستدام.
+    </p>
+    <button class="back-btn" onclick="showHome()">العودة للرئيسية</button>
+  </div>
+
+  <!-- Project Detail Pages -->
+
+  <!-- فلل فاخرة -->
+  <div id="luxury-villas" class="project-detail">
+    <h2>فلل فاخرة</h2>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" alt="فيلا داخلية">
+      <img src="https://images.unsplash.com/photo-1560184897-1a16b6991a90" alt="حديقة الفيلا">
+      <img src="https://images.unsplash.com/photo-1599423300746-b62533397364" alt="صالون فاخر">
+    </div>
+    <button class="back-btn" onclick="showHome()">العودة للرئيسية</button>
+  </div>
+
+  <!-- مجمع سكني -->
+  <div id="residential-complex" class="project-detail">
+    <h2>مجمع سكني</h2>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914" alt="المجمع الخارجي">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" alt="شقق داخلية">
+      <img src="https://images.unsplash.com/photo-1599423300746-b62533397364" alt="مرافق رياضية">
+    </div>
+    <button class="back-btn" onclick="showHome()">العودة للرئيسية</button>
+  </div>
+
+  <!-- مكاتب تجارية -->
+  <div id="commercial-offices" class="project-detail">
+    <h2>مكاتب تجارية</h2>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c" alt="مكاتب داخلية">
+      <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7" alt="مكاتب حديثة">
+      <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2" alt="مدرسة أو عقار إضافي">
+    </div>
+    <button class="back-btn" onclick="showHome()">العودة للرئيسية</button>
+  </div>
+
+  <!-- WhatsApp Button -->
+  <a href="https://wa.me/966500000000" class="whatsapp-float" target="_blank" title="تواصل معنا عبر واتساب">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  </a>
+
+  <footer>© 2026 جميع الحقوق محفوظة | مشروع عقاري</footer>
+
+  <script>
+    // Show Pages
+    function showHome(){
+      document.getElementById('home-page').style.display='block';
+      document.getElementById('about-page').style.display='none';
+      document.getElementById('luxury-villas').style.display='none';
+      document.getElementById('residential-complex').style.display='none';
+      document.getElementById('commercial-offices').style.display='none';
+    }
+    function showAbout(){
+      document.getElementById('home-page').style.display='none';
+      document.getElementById('about-page').style.display='block';
+      document.getElementById('luxury-villas').style.display='none';
+      document.getElementById('residential-complex').style.display='none';
+      document.getElementById('commercial-offices').style.display='none';
+    }
+    function showProject(id){
+      document.getElementById('home-page').style.display='none';
+      document.getElementById('about-page').style.display='none';
+      document.getElementById('luxury-villas').style.display='none';
+      document.getElementById('residential-complex').style.display='none';
+      document.getElementById('commercial-offices').style.display='none';
+      document.getElementById(id).style.display='block';
+    }
+
+    // Form
+    document.querySelector("form").addEventListener("submit", function(e){
+      e.preventDefault();
+      const name = document.querySelector('input[type="text"]').value;
+      const email = document.querySelector('input[type="email"]').value;
+      const message = document.querySelector('textarea').value;
+      console.log("الاسم:", name);
+      console.log("البريد:", email);
+      console.log("الرسالة:", message);
+      alert("تم إرسال رسالتك بنجاح");
+      this.reset();
+    });
+  </script>
+</body>
+</html>
